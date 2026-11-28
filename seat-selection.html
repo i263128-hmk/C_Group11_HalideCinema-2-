@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – Select Your Seats</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/seat-selection.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header>
+  <a class="logo-wrap" href="#">
+    <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+  </a>
+  <div class="movie-info-header">
+    <div class="title">Interstellar</div>
+    <div class="meta">Cinema Cineplex · Screen 4 · Sat 30 Nov, 7:30 PM</div>
+  </div>
+  <a href="#" class="btn-secondary">← Back</a>
+</header>
+
+<!-- ══ PROGRESS BAR ════════════════════════════════════ -->
+<div class="progress-bar">
+  <div class="progress-steps">
+    <div class="step active">
+      <div class="step-num">1</div>
+      <div class="step-label">Seats</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-label">Details</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-label">Confirm</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── Left: Auditorium ─────────────────────────── -->
+  <div class="auditorium">
+    <h1 class="auditorium-title">Select Your Seats <span>· up to 8</span></h1>
+
+    <!-- Screen -->
+    <div class="screen-wrap">
+      <div class="screen-perspective">
+        <div class="screen-bar"></div>
+      </div>
+      <span class="screen-label">Screen — All eyes this way</span>
+    </div>
+
+    <!-- Seat Grid — built by JS -->
+    <div class="auditorium-grid" id="seatGrid" role="group" aria-label="Cinema seating plan"></div>
+
+    <!-- Legend -->
+    <div class="legend" aria-label="Seat legend">
+      <div class="legend-item">
+        <svg class="legend-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="7"  y="4"  width="26" height="21" rx="5" fill="#e8e8e8"/>
+          <rect x="2"  y="7"  width="6"  height="13" rx="3" fill="#bebebe"/>
+          <rect x="32" y="7"  width="6"  height="13" rx="3" fill="#bebebe"/>
+          <rect x="9"  y="23" width="22" height="11" rx="4" fill="#d4d4d4"/>
+        </svg>
+        Available
+      </div>
+      <div class="legend-item">
+        <svg class="legend-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="7"  y="4"  width="26" height="21" rx="5" fill="#ffcc00"/>
+          <rect x="2"  y="7"  width="6"  height="13" rx="3" fill="#cfab00"/>
+          <rect x="32" y="7"  width="6"  height="13" rx="3" fill="#cfab00"/>
+          <rect x="9"  y="23" width="22" height="11" rx="4" fill="#e6b800"/>
+        </svg>
+        Selected
+      </div>
+      <div class="legend-item">
+        <svg class="legend-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="opacity:.42">
+          <rect x="7"  y="4"  width="26" height="21" rx="5" fill="#bbbbbb"/>
+          <rect x="2"  y="7"  width="6"  height="13" rx="3" fill="#999999"/>
+          <rect x="32" y="7"  width="6"  height="13" rx="3" fill="#999999"/>
+          <rect x="9"  y="23" width="22" height="11" rx="4" fill="#aaaaaa"/>
+        </svg>
+        Booked
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right: Sidebar ───────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Booking Summary</div>
+
+    <div class="movie-card">
+      <div class="movie-name">Interstellar</div>
+      <div class="movie-sub">2014 · PG · 169 min</div>
+      <div class="movie-meta-row">
+        <span class="label">Cinema</span>
+        <span class="value">Cinema Cineplex</span>
+      </div>
+      <div class="movie-meta-row">
+        <span class="label">Screen</span>
+        <span class="value">Screen 4</span>
+      </div>
+      <div class="movie-meta-row">
+        <span class="label">Date</span>
+        <span class="value">Sat, 30 Nov 2026</span>
+      </div>
+      <div class="movie-meta-row">
+        <span class="label">Time</span>
+        <span class="value">7:30 PM</span>
+      </div>
+    </div>
+
+    <div class="selected-info">
+      <div class="selected-info-heading">Selected Seats</div>
+      <div class="selected-seats-tags" id="selectedTags" aria-live="polite"></div>
+    </div>
+
+    <div class="price-breakdown" id="priceBreakdown" style="display:none;">
+      <div class="price-row">
+        <span class="label" id="ticketCountLabel">0 tickets × Rs. 600</span>
+        <span id="ticketSubtotal">Rs. 0</span>
+      </div>
+      <div class="price-row">
+        <span class="label">Booking fee</span>
+        <span>Rs. 50</span>
+      </div>
+      <div class="price-row total">
+        <span>Total</span>
+        <span id="totalPrice">Rs. 650</span>
+      </div>
+    </div>
+
+    <a href="booking-confirmation.html" class="btn-primary block disabled"
+       id="continueBtn" aria-disabled="true">
+      Continue to Your Details →
+    </a>
+    <p class="cta-note" id="ctaNote">Select at least 1 seat to continue</p>
+  </aside>
+
+</main>
+
+<script src="js/seat-selection.js"></script>
+</body>
+</html>

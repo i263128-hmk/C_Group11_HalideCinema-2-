@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – Your Details &amp; Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/booking-confirmation.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header>
+  <a class="logo-wrap" href="#">
+    <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+  </a>
+  <div class="movie-info-header">
+    <div class="title">Interstellar</div>
+    <div class="meta">Cinema Cineplex · Screen 4 · Sat 30 Nov, 7:30 PM</div>
+  </div>
+  <a href="seat-selection.html" class="btn-secondary">← Back</a>
+</header>
+
+<!-- ══ PROGRESS BAR ════════════════════════════════════ -->
+<div class="progress-bar">
+  <div class="progress-steps">
+    <div class="step done">
+      <div class="step-num">✓</div>
+      <div class="step-label">Seats</div>
+    </div>
+    <div class="step done">
+      <div class="step-num">✓</div>
+      <div class="step-label">Details</div>
+    </div>
+    <div class="step active">
+      <div class="step-num">3</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-label">Confirm</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main>
+
+  <!-- ── Left: Form ───────────────────────────────── -->
+  <div class="form-section">
+    <h1 class="section-title">Your Details &amp; Payment</h1>
+
+    <!-- Personal Info -->
+    <div class="form-block">
+      <div class="form-block-title">Personal Information</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="Ali" autocomplete="given-name" required />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="Hassan" autocomplete="family-name" required />
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="ali@example.com" autocomplete="email" required />
+          <span class="hint">Your booking confirmation will be sent here.</span>
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+92 300 1234567" autocomplete="tel" required />
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Method -->
+    <div class="form-block">
+      <div class="form-block-title">Payment Method</div>
+
+      <div class="payment-options">
+
+        <!-- Credit / Debit Card -->
+        <label class="payment-option selected" id="opt-card">
+          <input type="radio" name="payment" value="card" checked
+                 onchange="showPaymentFields(this)" />
+          <div class="payment-option-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V10h16v8zm0-10H4V6h16v2z"/></svg>
+          </div>
+          <div class="payment-option-text">
+            <div class="payment-option-label">Credit / Debit Card</div>
+            <div class="payment-option-sub">Visa, Mastercard, UnionPay</div>
+          </div>
+        </label>
+
+        <!-- JazzCash -->
+        <label class="payment-option" id="opt-jazzcash">
+          <input type="radio" name="payment" value="jazzcash"
+                 onchange="showPaymentFields(this)" />
+          <div class="payment-option-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="payment-option-text">
+            <div class="payment-option-label">JazzCash</div>
+            <div class="payment-option-sub">Pay via your JazzCash wallet</div>
+          </div>
+          <span class="payment-badge">Popular</span>
+        </label>
+
+        <!-- EasyPaisa -->
+        <label class="payment-option" id="opt-easypaisa">
+          <input type="radio" name="payment" value="easypaisa"
+                 onchange="showPaymentFields(this)" />
+          <div class="payment-option-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+          </div>
+          <div class="payment-option-text">
+            <div class="payment-option-label">EasyPaisa</div>
+            <div class="payment-option-sub">Pay via your EasyPaisa wallet</div>
+          </div>
+        </label>
+
+      </div>
+
+      <!-- Card fields (shown by default) -->
+      <div class="payment-fields show" id="cardFields">
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="cardName">Name on Card</label>
+            <input type="text" id="cardName" placeholder="Ali Hassan" autocomplete="cc-name" />
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="cardNumber">Card Number</label>
+            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456"
+                   maxlength="19" autocomplete="cc-number" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expiry">Expiry Date</label>
+            <input type="text" id="expiry" placeholder="MM / YY" maxlength="7"
+                   autocomplete="cc-exp" inputmode="numeric" />
+          </div>
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" placeholder="•••" maxlength="4"
+                   autocomplete="cc-csc" inputmode="numeric" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile wallet fields (hidden by default) -->
+      <div class="payment-fields" id="mobileFields">
+        <div class="form-row full">
+          <div class="form-group">
+            <label for="mobileNum">Mobile Number</label>
+            <input type="tel" id="mobileNum" placeholder="+92 300 1234567"
+                   autocomplete="tel" />
+            <span class="hint">We'll send a payment request to this number.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Right: Order Summary sidebar ─────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Order Summary</div>
+
+    <div class="order-card">
+      <div class="order-row">
+        <span class="label">Movie</span>
+        <span class="value">Interstellar</span>
+      </div>
+      <div class="order-row">
+        <span class="label">Cinema</span>
+        <span class="value">Cinema Cineplex</span>
+      </div>
+      <div class="order-row">
+        <span class="label">Date &amp; Time</span>
+        <span class="value">Sat 30 Nov · 7:30 PM</span>
+      </div>
+      <div class="order-row" style="align-items:flex-start;">
+        <span class="label">Seats</span>
+        <div class="seats-wrap" id="seatsDisplay">
+          <span class="seat-tag">D4</span>
+          <span class="seat-tag">D5</span>
+        </div>
+      </div>
+      <hr class="order-divider" />
+      <div class="order-row">
+        <span class="label" id="ticketLine">2 tickets × Rs. 600</span>
+        <span class="value" id="subtotalVal">Rs. 1,200</span>
+      </div>
+      <div class="order-row">
+        <span class="label">Booking fee</span>
+        <span class="value">Rs. 50</span>
+      </div>
+      <div class="total-row">
+        <span>Total</span>
+        <span id="totalVal">Rs. 1,250</span>
+      </div>
+    </div>
+
+    <button class="btn-primary block" id="payNowBtn">Pay Now →</button>
+
+    <div class="secure-note">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      Secured by 256-bit SSL encryption
+    </div>
+  </aside>
+
+</main>
+
+<script src="js/booking-confirmation.js"></script>
+</body>
+</html>
