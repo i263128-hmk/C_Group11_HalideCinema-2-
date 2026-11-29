@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════
+   HALIDE CINEMA — Home Page Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Hero Section ───────────────────────────────────── */
+.hero {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 24px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gradient overlay */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,204,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--grey-400);
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+/* ── Hero Search Bar ────────────────────────────────── */
+.hero-search {
+  display: flex;
+  gap: 0;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+
+.hero-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: transparent;
+}
+
+.hero-search input::placeholder {
+  color: var(--grey-400);
+}
+
+.hero-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  background: var(--yellow);
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 0.15s;
+}
+
+.hero-search button:hover {
+  filter: brightness(0.93);
+}
+
+.hero-search button svg {
+  width: 22px;
+  height: 22px;
+  color: var(--black);
+}
+
+/* ── Now Showing Section ────────────────────────────── */
+.now-showing {
+  padding: 56px 0 64px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ── Movie Grid ─────────────────────────────────────── */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Movie Card ─────────────────────────────────────── */
+.movie-card-home {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--grey-200);
+  background: var(--white);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.movie-card-home:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+/* Poster area with placeholder & hover overlay */
+.movie-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--grey-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.poster-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--grey-400);
+}
+
+.poster-placeholder svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--grey-200);
+}
+
+/* Hover overlay with Book Now button */
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(17,17,17,0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.movie-card-home:hover .poster-overlay {
+  opacity: 1;
+}
+
+/* Info below poster */
+.movie-card-info {
+  padding: 14px 14px 16px;
+}
+
+.movie-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.movie-card-meta {
+  font-size: 12px;
+  color: var(--grey-400);
+}
+
+/* Hidden by search filter */
+.movie-card-home.hidden {
+  display: none;
+}
+
+/* No results message */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 0;
+  color: var(--grey-400);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 52px 16px 48px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .hero-search {
+    max-width: 100%;
+  }
+
+  .hero-search input {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .hero-search button {
+    width: 48px;
+  }
+
+  .movie-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .now-showing {
+    padding: 36px 0 44px;
+  }
+
+  .section-header h2 {
+    font-size: 18px;
+  }
+}

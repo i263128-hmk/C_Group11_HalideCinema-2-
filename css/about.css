@@ -1,0 +1,149 @@
+/* ═══════════════════════════════════════════════════════
+   HALIDE CINEMA — About Us Page Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Page Banner ────────────────────────────────────── */
+.about-banner {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 56px 24px 48px;
+}
+
+.about-banner h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.about-banner-sub {
+  font-size: 16px;
+  color: var(--grey-400);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* ── Content Grid ───────────────────────────────────── */
+.about-content {
+  padding: 52px 0 64px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ── Text Column ────────────────────────────────────── */
+.about-text h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.about-text h2:not(:first-child) {
+  margin-top: 32px;
+}
+
+.about-text p {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--grey-600);
+  margin-bottom: 16px;
+}
+
+/* ── Stats Row ──────────────────────────────────────── */
+.about-stats {
+  display: flex;
+  gap: 24px;
+  margin: 28px 0 8px;
+}
+
+.stat-item {
+  flex: 1;
+  background: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey-400);
+  margin-top: 4px;
+}
+
+/* ── Image Column (prototype placeholder) ───────────── */
+.about-image {
+  position: sticky;
+  top: 100px;
+}
+
+.about-image-placeholder {
+  aspect-ratio: 4 / 3;
+  background: var(--grey-100);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--grey-400);
+}
+
+.about-image-placeholder svg {
+  width: 56px;
+  height: 56px;
+  stroke: var(--grey-200);
+}
+
+.about-image-placeholder span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--grey-400);
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .about-banner {
+    padding: 40px 16px 36px;
+  }
+
+  .about-banner h1 {
+    font-size: 26px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-image {
+    position: static;
+    order: -1;
+  }
+
+  .about-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .about-content {
+    padding: 36px 0 44px;
+  }
+}
