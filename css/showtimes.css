@@ -10,7 +10,7 @@ body {
 .showtimes-main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 0;
   max-width: 1180px;
   width: 100%;
@@ -21,6 +21,7 @@ body {
 
 /* ── Left: Find Your Show ───────────────────────────── */
 .show-finder {
+  min-width: 0;
   padding-right: 42px;
 }
 
@@ -382,7 +383,7 @@ body {
 /* ── Responsive ─────────────────────────────────────── */
 @media (max-width: 880px) {
   .showtimes-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 24px 16px 40px;
   }
   .show-finder {
