@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – My Bookings</title>
+  <link rel="icon" type="image/png" href="../images/halide_cinema_logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/account.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header class="site-header">
+  <a class="logo-wrap" href="movies.html" aria-label="Halide Cinema">
+    <img src="../images/halide_cinema_logo4.png" alt="Halide Cinema" />
+  </a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="movies.html">Movies</a>
+    <a href="my-bookings.html" class="active">My Bookings</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+
+  <div class="header-actions">
+    <button
+      type="button"
+      class="icon-btn"
+      id="headerSearchToggle"
+      aria-label="Search movies"
+      aria-expanded="false"
+      aria-controls="headerSearchBar"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      id="menuToggleBtn"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navDrawer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ══ EXPANDABLE SEARCH BAR ═══════════════════════════ -->
+<div class="header-search-bar" id="headerSearchBar">
+  <form class="header-search-inner" action="search-results.html" method="get" role="search">
+    <label for="headerSearchInput" class="visually-hidden">Search movies</label>
+    <input
+      type="search"
+      id="headerSearchInput"
+      name="q"
+      placeholder="Search movies by title, genre, cast..."
+      autocomplete="off"
+    />
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<!-- ══ HAMBURGER NAV DRAWER ════════════════════════════ -->
+<nav class="nav-drawer" id="navDrawer" aria-label="Menu navigation">
+  <div class="nav-drawer-list">
+    <div id="drawerUserSection"></div>
+    <a href="movies.html">Movies</a>
+    <a href="my-bookings.html" class="active">My Bookings <span class="nav-drawer-tag">Current</span></a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main class="bookings-main">
+  <div class="bookings-container">
+    <div class="bookings-top">
+      <div>
+        <h1 class="bookings-title">My Bookings</h1>
+        <p class="bookings-subtitle" id="bookingsSubtitle">Loading your tickets...</p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter bookings">
+        <button type="button" class="filter-tab active" data-filter="all">All</button>
+        <button type="button" class="filter-tab" data-filter="upcoming">Upcoming</button>
+        <button type="button" class="filter-tab" data-filter="past">Past</button>
+      </div>
+    </div>
+
+    <div class="bookings-list" id="bookingsList"></div>
+  </div>
+</main>
+
+<!-- ══ TICKET DETAILS MODAL ════════════════════════════ -->
+<div
+  class="ticket-modal-backdrop"
+  id="ticketModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mMovieTitle"
+>
+  <div class="ticket-modal">
+    <div class="ticket-header">
+      <div class="ticket-logo">
+        <img src="../images/halide_cinema_logo4.png" alt="Halide Cinema" />
+      </div>
+      <div class="ticket-movie-name" id="mMovieTitle">Inception</div>
+      <div class="ticket-rating" id="mRating">PG-13</div>
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-col-left">
+        <div class="ticket-info">
+          <div class="ticket-info-label">Cinema</div>
+          <div class="ticket-info-value" id="mCinema">Cinema Cineplex</div>
+        </div>
+        <div class="ticket-info">
+          <div class="ticket-info-label">Screen</div>
+          <div class="ticket-info-value" id="mScreen">Screen 4</div>
+        </div>
+        <div class="ticket-info">
+          <div class="ticket-info-label">Booked For</div>
+          <div class="ticket-info-value" id="mBookedFor">Ali Hassan</div>
+        </div>
+      </div>
+
+      <div class="ticket-perf" aria-hidden="true"></div>
+
+      <div class="ticket-col-right">
+        <div class="ticket-info">
+          <div class="ticket-info-label">Date</div>
+          <div class="ticket-info-value xl" id="mShortDate">30 Nov</div>
+          <div class="ticket-info-value sub" id="mDaySub">Saturday, 2026</div>
+        </div>
+        <div class="ticket-info">
+          <div class="ticket-info-label">Showtime</div>
+          <div class="ticket-info-value xl" id="mTime">7:00 PM</div>
+        </div>
+        <div class="ticket-info">
+          <div class="ticket-info-label">Your Seats</div>
+          <div class="seat-pills" id="mSeats">
+            <span class="seat-pill">A1</span>
+            <span class="seat-pill">A2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-extras">
+      <div>
+        <div class="ticket-extra-label">Duration</div>
+        <div class="ticket-extra-value" id="mDuration">148 min</div>
+      </div>
+      <div>
+        <div class="ticket-extra-label">Language</div>
+        <div class="ticket-extra-value">English</div>
+      </div>
+      <div>
+        <div class="ticket-extra-label">Total Paid</div>
+        <div class="ticket-extra-value" id="mTotal">Rs. 1,250</div>
+      </div>
+    </div>
+
+    <div class="ticket-barcode-area">
+      <div class="barcode-bars" id="mBarcode" aria-hidden="true"></div>
+      <div class="barcode-caption" id="mRefCaption">HC-2026-00847 · Present at cinema entrance</div>
+    </div>
+
+    <div class="ticket-modal-actions">
+      <button type="button" class="btn-secondary" id="printTicketModal">Print Ticket</button>
+      <button type="button" class="btn-primary" id="closeTicketModal" style="padding:10px 20px;font-size:13px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© 2026 Halide Cinema</span>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="movies.html">Movies</a>
+      <a href="my-bookings.html" class="active">My Bookings</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/account.js"></script>
+</body>
+</html>
