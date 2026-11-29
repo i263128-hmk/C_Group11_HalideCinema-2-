@@ -2,7 +2,7 @@
  * ==========================================================================
  * Halide Cinema — Search Results Page Script (js/search.js)
  * ==========================================================================
- * Aligned with i263285 light-mode design system.
+ * Aligned with i263128 light-mode design system.
  * Responsibilities:
  * 1. Read ?q= from URL and search across title, genre, cast, and language.
  * 2. Score and rank matches by relevance, highlighting matched terms safely.

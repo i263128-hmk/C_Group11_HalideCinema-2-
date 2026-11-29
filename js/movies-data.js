@@ -4,7 +4,7 @@
  * ==========================================================================
  * Contains the 12 realistic movies rendered across Movies, Movie Details,
  * and Search Results pages, plus shared DOM/formatting/header utilities.
- * Aligned with i263285 light-mode design system.
+ * Aligned with i263128 light-mode design system.
  */
 
 /* eslint-disable no-unused-vars */
@@ -354,7 +354,7 @@ window.HalideApp = (function () {
       '          <div class="d-flex flex-wrap gap-1 mb-2">' + formatsHtml + "</div>" +
                extraMetaHtml +
       '          <div class="mt-auto pt-2 d-flex gap-2">' +
-      '            <a href="showtimes.html?movie=' + encodeURIComponent(movie.id) + '" class="btn btn-halide-primary btn-halide-sm flex-fill" aria-label="Book tickets for ' + escapeHtml(movie.title) + '">Book</a>' +
+      '            <a href="../showtimes.html?movie=' + encodeURIComponent(movie.id) + '" class="btn btn-halide-primary btn-halide-sm flex-fill" aria-label="Book tickets for ' + escapeHtml(movie.title) + '">Book</a>' +
       '            <a href="movie-details.html?id=' + encodeURIComponent(movie.id) + '" class="btn btn-halide-secondary btn-halide-sm flex-fill" aria-label="View details for ' + escapeHtml(movie.title) + '">View</a>' +
       "          </div>" +
       "        </div>" +
@@ -366,9 +366,21 @@ window.HalideApp = (function () {
   }
 
   /**
+   * Updates the header My Bookings count badge from localStorage (matching i263128).
+   */
+  function syncBookingsCount() {
+    const badge = document.getElementById("bookings-count");
+    if (!badge) return;
+    const bookings = readStorage("halide_bookings", []);
+    const count = Array.isArray(bookings) ? bookings.length : 0;
+    badge.textContent = String(count);
+  }
+
+  /**
    * Initializes the shared <header> expandable search bar & Escape behavior.
    */
   function initSharedHeader() {
+    syncBookingsCount();
     const toggleBtn = document.getElementById("headerSearchToggle");
     const searchDrawer = document.getElementById("headerSearchDrawer");
     const searchInput = document.getElementById("headerSearchInput");

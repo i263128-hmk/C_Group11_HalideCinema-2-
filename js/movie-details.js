@@ -2,7 +2,7 @@
  * ==========================================================================
  * Halide Cinema — Movie Details Page Script (js/movie-details.js)
  * ==========================================================================
- * Aligned with i263285 light-mode design system.
+ * Aligned with i263128 light-mode design system.
  * Responsibilities:
  * 1. Read ?id= from URL and look up the movie in HALIDE_MOVIES.
  * 2. Handle invalid/missing IDs with "Movie not found", "Browse All Movies",
@@ -232,7 +232,7 @@
       "    </div>" +
 
       '    <div class="d-flex flex-wrap gap-2 mb-4">' +
-      '      <a href="showtimes.html?movie=' + encodeURIComponent(movie.id) + '" class="btn btn-halide-primary">Book Tickets</a>' +
+      '      <a href="../showtimes.html?movie=' + encodeURIComponent(movie.id) + '" class="btn btn-halide-primary">Book Tickets</a>' +
       '      <button id="openTrailerBtn" type="button" class="btn btn-halide-secondary" data-bs-toggle="modal" data-bs-target="#trailerModal">Watch Trailer</button>' +
       '      <button id="watchlistToggleBtn" type="button" class="btn btn-halide-secondary halide-watchlist-btn ' + (saved ? "is-saved" : "") + '" aria-pressed="' + (saved ? "true" : "false") + '">' +
                (saved ? "&#10003; In Watchlist" : "+ Add to Watchlist") +
@@ -385,7 +385,7 @@
     backdropImg.src = window.HalideApp.resolveAssetPath(movie.poster);
     backdropImg.alt = movie.posterAlt;
     formatsText.textContent = movie.format.join(", ");
-    bookLink.href = "showtimes.html?movie=" + encodeURIComponent(movie.id);
+    bookLink.href = "../showtimes.html?movie=" + encodeURIComponent(movie.id);
 
     function renderFrame() {
       const pct = Math.min(100, Math.round((trailerElapsed / TRAILER_DURATION) * 100));
