@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – Cinema Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/cinema-pages.css" />
+  <link rel="stylesheet" href="css/cinema-details.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <a class="logo-wrap" href="cinemas.html">
+      <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+    </a>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="cinemas.html">Cinemas</a>
+      <a href="cinema-details.html" class="active">Cinema Details</a>
+      <a href="showtimes.html">Showtimes</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn search-toggle-btn" id="searchToggleBtn"
+              aria-label="Search cinemas and movies" aria-expanded="false" aria-controls="searchDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.65" y1="16.65" x2="21" y2="21" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn menu-toggle-btn" id="menuToggleBtn"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Expandable Search Drawer ──────────────────────── -->
+<div class="search-drawer" id="searchDrawer" role="search">
+  <div class="search-drawer-inner">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.65" y1="16.65" x2="21" y2="21" />
+      </svg>
+      <input type="search" id="globalSearchInput" placeholder="Search cinemas, cities, or movies..." autocomplete="off" />
+      <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="search-results" id="globalSearchResults"></div>
+  </div>
+</div>
+
+<!-- ── Expandable Menu Drawer ────────────────────────── -->
+<nav class="menu-drawer" id="menuDrawer" aria-label="Mobile menu">
+  <div class="menu-drawer-links">
+    <a href="cinemas.html"><span>Cinemas</span><span>→</span></a>
+    <a href="cinema-details.html" class="active"><span>Cinema Details</span><span>→</span></a>
+    <a href="showtimes.html"><span>Showtimes</span><span>→</span></a>
+  </div>
+</nav>
+
+<!-- ══ SUB-HEADER BAR ══════════════════════════════════ -->
+<div class="details-subbar">
+  <div class="details-subbar-inner">
+    <a href="cinemas.html" class="btn-secondary">← Back to Cinemas</a>
+    <div class="cinema-switcher">
+      <label for="cinemaSwitch" class="visually-hidden">Switch cinema</label>
+      <div class="select-wrap">
+        <select id="cinemaSwitch" class="halide-select"></select>
+        <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main class="details-main">
+
+  <!-- Large Top Cinema Visual Banner -->
+  <div class="cinema-banner" id="cinemaBanner"></div>
+
+  <!-- Two-Column Detail Grid -->
+  <div class="details-grid">
+
+    <!-- Left: Identity & Amenities -->
+    <section class="details-content" aria-labelledby="cinemaTitle">
+      <div class="cinema-heading-block">
+        <div class="cinema-badge-row" id="cinemaFormats"></div>
+        <h1 class="cinema-title" id="cinemaTitle">Cineplex</h1>
+        <p class="cinema-location" id="cinemaCity">Islamabad</p>
+        <p class="cinema-tagline" id="cinemaTagline"></p>
+      </div>
+
+      <div class="amenities-section">
+        <h2 class="section-label">Cinema Amenities</h2>
+        <div class="amenities-list" id="amenitiesList"></div>
+      </div>
+    </section>
+
+    <!-- Right: Sidebar Info & CTA -->
+    <aside class="details-sidebar">
+      <div class="sidebar-title">Venue Overview</div>
+
+      <div class="venue-card">
+        <div class="venue-meta-row">
+          <span class="label">City</span>
+          <span class="value" id="metaCity">Islamabad</span>
+        </div>
+        <div class="venue-meta-row">
+          <span class="label">Screens</span>
+          <span class="value" id="metaScreens">6 Screens</span>
+        </div>
+        <div class="venue-meta-row">
+          <span class="label">Hours</span>
+          <span class="value" id="metaHours">10:00 AM – 12:30 AM</span>
+        </div>
+        <div class="venue-meta-row">
+          <span class="label">Phone</span>
+          <span class="value" id="metaPhone">+92 51 282 4400</span>
+        </div>
+        <div class="venue-meta-row venue-address-row">
+          <span class="label">Address</span>
+          <span class="value" id="metaAddress">Jinnah Avenue, F-6 Markaz, Islamabad</span>
+        </div>
+      </div>
+
+      <a href="showtimes.html?cinema=cineplex" class="btn-primary block" id="viewShowtimesBtn">
+        View Showtimes →
+      </a>
+      <p class="cta-subnote">Select your movie, date, and preferred showtime.</p>
+    </aside>
+
+  </div>
+
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">&copy; <strong>Halide Cinema</strong>. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="cinemas.html">Our Cinemas</a>
+      <a href="cinema-details.html">Cinema Details</a>
+      <a href="showtimes.html">Find Your Show</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cinema-data.js"></script>
+<script src="js/cinema-details.js"></script>
+</body>
+</html>
