@@ -687,7 +687,7 @@
       </div>
 
       <div class="status-actions">
-        <a href="booking-summary.html" class="btn-secondary">&larr; Back to Summary</a>
+        <a href="booking-confirmation.html" class="btn-secondary">&larr; Back to Summary</a>
         <button type="button" class="btn-primary" id="proceed-checkout-btn">Checkout &rarr;</button>
       </div>
     `;
@@ -1217,7 +1217,7 @@
         if (state.selectedSeats.length > 0) {
           allowUnload = true;
           saveDraft();
-          window.location.href = "booking-summary.html";
+          window.location.href = "booking-confirmation.html";
         }
       });
     }
