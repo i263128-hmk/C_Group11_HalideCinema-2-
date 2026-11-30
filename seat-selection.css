@@ -1,0 +1,985 @@
+/* =========================================================
+   Halide Cinema — Seat Selection, Booking & Ticket Flow CSS
+   Complements styles.css with flow-specific components.
+   ========================================================= */
+
+/* ── Flow Banner & Stepper ──────────────────────────────── */
+.flow-banner {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0 24px;
+}
+
+.flow-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.flow-banner-top .hero-eyebrow {
+  margin-bottom: 0;
+}
+
+.flow-back-home {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.flow-back-home:hover {
+  color: var(--black);
+}
+
+.stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stepper-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.stepper-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepper-item.active {
+  border-color: var(--black);
+  background: var(--white);
+  color: var(--black);
+  box-shadow: var(--shadow-sm);
+}
+
+.stepper-item.active .stepper-num {
+  background: var(--yellow);
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.stepper-item.completed {
+  border-color: var(--border-strong);
+  color: var(--black);
+}
+
+.stepper-item.completed .stepper-num {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--yellow);
+}
+
+/* ── Movie Switcher Drawer ──────────────────────────────── */
+.movie-switcher-drawer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.movie-switcher-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.drawer-search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-search-form .search-input-wrap {
+  flex: 1;
+}
+
+.drawer-close-btn {
+  flex-shrink: 0;
+}
+
+.quick-movie-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Main Flow Section ──────────────────────────────────── */
+.seat-flow-section {
+  padding: 28px 0 48px;
+  flex: 1;
+}
+
+.flow-view[hidden] {
+  display: none !important;
+}
+
+.flow-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.flow-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.switch-film-btn {
+  flex-shrink: 0;
+}
+
+/* ── Seat Context Card (Movie + Date + Showtime) ────────── */
+.seat-context-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.3fr);
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.context-movie-info {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.context-poster {
+  width: 82px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.context-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.context-movie-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.context-format-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.context-meta,
+.context-cinema {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.context-price {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--surface);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.context-selectors {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.selector-group-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.selector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slot-tag-soldout {
+  margin-left: 4px;
+  font-size: 0.75rem;
+  color: var(--error);
+  font-weight: 600;
+}
+
+/* ── Auditorium Hall Card & Screen ──────────────────────── */
+.hall-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.screen-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.cinema-screen {
+  max-width: 520px;
+  margin: 0 auto 8px;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, var(--black) 0%, #27272a 100%);
+  color: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.screen-caption {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.seat-theater-layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 28px;
+  align-items: start;
+}
+
+.seat-map-scroll {
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+
+.seat-column-headers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.col-num {
+  width: 38px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.seat-aisle {
+  width: 22px;
+  flex-shrink: 0;
+}
+
+.seat-map {
+  gap: 10px;
+}
+
+.seat-row {
+  gap: 8px;
+}
+
+/* ── Cinema Seat Icon Button ────────────────────────────── */
+.cinema-seat {
+  position: relative;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease;
+}
+
+.cinema-seat:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.cinema-seat:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.seat-svg {
+  width: 36px;
+  height: 34px;
+  display: block;
+}
+
+.seat-back,
+.seat-arm,
+.seat-cushion {
+  fill: var(--white);
+  stroke: var(--black);
+  stroke-width: 1.8;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.cinema-seat:hover:not(:disabled) .seat-back,
+.cinema-seat:hover:not(:disabled) .seat-cushion {
+  fill: var(--yellow-soft);
+}
+
+.cinema-seat.selected .seat-back,
+.cinema-seat.selected .seat-arm,
+.cinema-seat.selected .seat-cushion {
+  fill: var(--yellow);
+  stroke: var(--black);
+}
+
+.cinema-seat:disabled .seat-back,
+.cinema-seat:disabled .seat-arm,
+.cinema-seat:disabled .seat-cushion {
+  fill: #e4e4e7;
+  stroke: #a1a1aa;
+}
+
+.seat-num-overlay {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: var(--black);
+  pointer-events: none;
+}
+
+.cinema-seat:disabled .seat-num-overlay {
+  color: #71717a;
+}
+
+/* ── Seat Legend Panel ──────────────────────────────────── */
+.seat-legend-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.legend-heading {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.legend-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.legend-seat-preview {
+  width: 28px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legend-seat-preview .seat-svg {
+  width: 26px;
+  height: 24px;
+}
+
+.legend-seat-preview.is-selected .seat-back,
+.legend-seat-preview.is-selected .seat-arm,
+.legend-seat-preview.is-selected .seat-cushion {
+  fill: var(--yellow);
+}
+
+.legend-seat-preview.is-occupied {
+  opacity: 0.6;
+}
+
+.legend-seat-preview.is-occupied .seat-back,
+.legend-seat-preview.is-occupied .seat-arm,
+.legend-seat-preview.is-occupied .seat-cushion {
+  fill: #e4e4e7;
+  stroke: #a1a1aa;
+}
+
+.legend-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Seat Action Bar ────────────────────────────────────── */
+.seat-action-bar {
+  margin-top: 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.seat-action-summary {
+  flex: 1;
+  min-width: 240px;
+}
+
+.seat-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summary-empty-hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.selected-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.seat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--black);
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seat-clear-link {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.seat-clear-link:hover {
+  color: var(--black);
+}
+
+.seat-total-line {
+  font-size: 0.9375rem;
+  color: var(--black);
+}
+
+/* ── Page 2: Booking Summary Card ───────────────────────── */
+.summary-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-poster-box {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--black);
+}
+
+.summary-poster-img {
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+}
+
+.summary-movie-heading {
+  margin: 0 0 14px;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.summary-details-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.summary-row-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.summary-row-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.summary-seats-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.summary-seat-tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.summary-total-row {
+  border-bottom: none;
+  padding-top: 14px;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.flow-footer-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Page 3A: Status Panel & Hold Countdown ─────────────── */
+.status-panel {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.status-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.status-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+}
+
+.status-error {
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid #fecaca;
+}
+
+.status-title {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.status-copy {
+  margin: 0 auto 20px;
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.hold-notice-box {
+  background: var(--yellow-soft);
+  border: 1px solid var(--yellow);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.hold-timer-display {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  line-height: 1.1;
+}
+
+.hold-timer-message {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hold-expiry-meta {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.status-mini-receipt {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.status-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Page 3B: Details & Payment Layout ──────────────────── */
+.details-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.details-form-card,
+.details-order-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.payment-option-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.payment-option-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.payment-note {
+  margin: 0 0 18px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* ── Page 3C: Confirmed Cinema Tickets ──────────────────── */
+.confirmed-header-banner {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.confirmed-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid #bbf7d0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.tickets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.cinema-ticket {
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.ticket-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-top-band {
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.ticket-brand-logo {
+  height: 22px;
+  width: auto;
+}
+
+.ticket-admit-tag {
+  background: var(--yellow);
+  color: var(--black);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.ticket-body {
+  padding: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.ticket-poster {
+  width: 78px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.ticket-movie-title {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.ticket-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 10px 18px;
+}
+
+.ticket-field-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.ticket-field-val {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.ticket-stub {
+  background: var(--surface);
+  border-left: 2px dashed var(--border-strong);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 10px;
+}
+
+.stub-booking-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.stub-seat-badge {
+  background: var(--yellow);
+  border: 1.5px solid var(--black);
+  color: var(--black);
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+}
+
+.ticket-barcode {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+}
+
+.confirmed-total-summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+/* ── Responsive Adjustments ─────────────────────────────── */
+@media (max-width: 900px) {
+  .seat-context-card,
+  .seat-theater-layout,
+  .details-layout,
+  .cinema-ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-stub {
+    border-left: none;
+    border-top: 2px dashed var(--border-strong);
+  }
+}
+
+@media (max-width: 680px) {
+  .stepper {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-poster-box {
+    max-width: 180px;
+  }
+
+  .payment-methods-grid {
+    grid-template-columns: 1fr;
+  }
+}
