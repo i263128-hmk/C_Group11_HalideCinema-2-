@@ -2,33 +2,35 @@
    HALIDE CINEMA — Seat Confirmation (Ticket) page styles
    ═══════════════════════════════════════════════════════ */
 
-body { background: var(--grey-50); }
+body { background: #f4f4f8; }
 
 /* header on this page is not sticky */
 header { position: static; }
 
 /* ── Confirmation Banner ────────────────────────────── */
 .confirm-banner {
-  background: var(--black);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 60%, #16213e 100%);
   color: var(--white);
   text-align: center;
-  padding: 52px 24px 40px;
+  padding: 56px 24px 44px;
+  border-bottom: 1px solid rgba(245,197,24,0.15);
 }
 
 .confirm-icon {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   background: var(--yellow);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(245,197,24,0.4);
 }
-.confirm-icon svg { width: 36px; height: 36px; fill: var(--black); }
+.confirm-icon svg { width: 38px; height: 38px; fill: var(--black); }
 
 .confirm-banner h1 {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
@@ -36,7 +38,7 @@ header { position: static; }
 
 .confirm-banner p {
   font-size: 15px;
-  color: var(--grey-400);
+  color: rgba(255,255,255,0.6);
   line-height: 1.65;
   max-width: 480px;
   margin: 0 auto;
@@ -45,8 +47,8 @@ header { position: static; }
 .booking-ref {
   display: inline-block;
   margin-top: 18px;
-  background: rgba(255,204,0,0.12);
-  border: 1px solid rgba(255,204,0,0.3);
+  background: rgba(245,197,24,0.12);
+  border: 1px solid rgba(245,197,24,0.35);
   border-radius: var(--radius-sm);
   padding: 9px 22px;
   font-size: 14px;
@@ -90,14 +92,14 @@ main {
 
 /* Ticket header strip */
 .ticket-header {
-  background: var(--black);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
   padding: 20px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
-.ticket-logo img   { height: 22px; display: block; }
+.ticket-logo img   { height: 36px; display: block; }
 .ticket-movie-name {
   color: var(--white);
   font-size: 20px;
@@ -250,8 +252,8 @@ main {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  background: rgba(255,204,0,0.09);
-  border: 1px solid rgba(255,204,0,0.35);
+  background: rgba(245,197,24,0.09);
+  border: 1px solid rgba(245,197,24,0.35);
   border-radius: var(--radius-md);
   padding: 16px 20px;
   margin-bottom: 36px;
@@ -277,13 +279,14 @@ main {
   text-align: center;
 }
 .step-card-icon {
-  width: 44px; height: 44px;
-  background: var(--grey-100);
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, #f5c518, #d4a800);
   border-radius: 50%;
   margin: 0 auto 14px;
   display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(245,197,24,0.3);
 }
-.step-card-icon svg { width: 22px; height: 22px; fill: var(--black); }
+.step-card-icon svg { width: 24px; height: 24px; fill: var(--black); }
 .step-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
 .step-card p  { font-size: 13px; color: var(--grey-600); line-height: 1.55; }
 

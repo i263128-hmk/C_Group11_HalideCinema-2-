@@ -3,203 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Halide Cinema – Booking Confirmed!</title>
+  <title>Halide Cinema — Seat Confirmation &amp; Tickets</title>
+  <link rel="icon" type="image/png" href="assets/halide-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css" />
-  <link rel="stylesheet" href="css/seat-confirmation.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="seat-selection.css" />
 </head>
-<body>
+<body data-page="confirmation">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Halide Cinema Home">
+        <img src="assets/halide-logo.png" alt="Halide Cinema" class="brand-logo" />
+        <span class="brand-sub">Cinema</span>
+      </a>
 
-<!-- ══ HEADER ══════════════════════════════════════════ -->
-<header>
-  <a class="logo-wrap" href="#">
-    <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
-  </a>
-  <a href="seat-selection.html" class="btn-secondary"
-     style="color:var(--white); border-color:rgba(255,255,255,0.22);">
-    Book Again
-  </a>
-</header>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#now-showing" class="nav-link">Now Showing</a>
+        <a href="seat-selection.html" class="nav-link active" aria-current="page">Seat Selection</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
 
-<!-- ══ PROGRESS BAR ════════════════════════════════════ -->
-<div class="progress-bar">
-  <div class="progress-steps">
-    <div class="step done">
-      <div class="step-num">✓</div>
-      <div class="step-label">Seats</div>
-    </div>
-    <div class="step done">
-      <div class="step-num">✓</div>
-      <div class="step-label">Details</div>
-    </div>
-    <div class="step done">
-      <div class="step-num">✓</div>
-      <div class="step-label">Payment</div>
-    </div>
-    <div class="step final">
-      <div class="step-num">✓</div>
-      <div class="step-label">Confirm</div>
-    </div>
-  </div>
-</div>
+      <div class="header-actions">
+        <a href="seat-selection.html" class="icon-btn" aria-label="Browse or switch movie" title="Select seats">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </a>
 
-<!-- ══ CONFIRMATION BANNER ═════════════════════════════ -->
-<div class="confirm-banner">
-  <div class="confirm-icon">
-    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-  </div>
-  <h1>Booking Confirmed!</h1>
-  <p>Your seats are secured. A confirmation has been sent to your email.<br>Present this ticket at the cinema entrance.</p>
-  <div class="booking-ref" id="bookingRef">Booking Ref: HC-2026-00847</div>
-</div>
+        <button type="button" class="bookings-btn" id="open-bookings-btn" aria-label="View your booked tickets">
+          <span>My Bookings</span>
+          <span class="bookings-count" id="bookings-count">0</span>
+        </button>
 
-<!-- ══ MAIN ════════════════════════════════════════════ -->
-<main>
-
-  <!-- ══ TICKET ════════════════════════════════════════ -->
-  <div class="ticket-wrapper">
-    <div class="ticket">
-
-      <!-- Ticket header -->
-      <div class="ticket-header">
-        <div class="ticket-logo">
-          <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
-        </div>
-        <div class="ticket-movie-name">Interstellar</div>
-        <div class="ticket-rating">PG</div>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
+    </div>
 
-      <!-- Ticket body: left info | perf | right info -->
-      <div class="ticket-body">
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#now-showing" class="nav-link">Now Showing</a>
+      <a href="seat-selection.html" class="nav-link active" aria-current="page">Seat Selection</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link">Contact Us</a>
+    </nav>
+  </header>
 
-        <!-- Left column -->
-        <div class="ticket-col-left">
-          <div class="ticket-info">
-            <div class="ticket-info-label">Cinema</div>
-            <div class="ticket-info-value">Cinema Cineplex</div>
+  <main>
+    <section class="flow-banner" aria-label="Booking progress">
+      <div class="container">
+        <div class="flow-banner-top">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="confirmation-step-eyebrow">Halide Cineplex &bull; Step 3 of 3</span>
           </div>
-          <div class="ticket-info">
-            <div class="ticket-info-label">Screen</div>
-            <div class="ticket-info-value">Screen 4</div>
-          </div>
-          <div class="ticket-info">
-            <div class="ticket-info-label">Booked For</div>
-            <div class="ticket-info-value" id="tName">Ali Hassan</div>
-          </div>
+          <a href="booking-summary.html" class="flow-back-home" id="confirmation-back-link">&larr; Booking Summary</a>
         </div>
 
-        <!-- Perforation divider -->
-        <div class="ticket-perf">
-          <div class="notch top"></div>
-          <div class="notch bot"></div>
-        </div>
+        <ol class="stepper" id="booking-stepper" aria-label="Booking steps">
+          <li class="stepper-item completed" data-step-target="seats">
+            <a href="seat-selection.html" class="stepper-link">
+              <span class="stepper-num">1</span>
+              <span class="stepper-label">Select Seats</span>
+            </a>
+          </li>
+          <li class="stepper-item completed" data-step-target="summary">
+            <a href="booking-summary.html" class="stepper-link">
+              <span class="stepper-num">2</span>
+              <span class="stepper-label">Booking Summary</span>
+            </a>
+          </li>
+          <li class="stepper-item active" data-step-target="confirmation" aria-current="step">
+            <span class="stepper-num">3</span>
+            <span class="stepper-label">Seat Confirmation</span>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-        <!-- Right column -->
-        <div class="ticket-col-right">
-          <div class="ticket-info">
-            <div class="ticket-info-label">Date</div>
-            <div class="ticket-info-value xl">30 Nov</div>
-            <div class="ticket-info-value sub">Saturday, 2026</div>
-          </div>
-          <div class="ticket-info">
-            <div class="ticket-info-label">Showtime</div>
-            <div class="ticket-info-value xl">7:30 PM</div>
-          </div>
-          <div class="ticket-info">
-            <div class="ticket-info-label">Your Seats</div>
-            <div class="seat-pills" id="tSeats">
-              <span class="seat-pill">D4</span>
-              <span class="seat-pill">D5</span>
+    <section class="seat-flow-section">
+      <div class="container">
+        <!-- Stage A: Seat Secured (10m Hold) -->
+        <div class="flow-view" id="view-secured" aria-labelledby="seat-secured-heading">
+          <div class="status-panel" id="seat-secured-content"></div>
+        </div>
+a
+        <!-- Stage B: Your Details & Payment -->
+        <div class="flow-view" id="view-details" aria-labelledby="your-details-heading" hidden>
+          <div class="section-header flow-title-row">
+            <div>
+              <h1 class="section-title" id="your-details-heading">Your Details</h1>
+              <p class="flow-subtitle">Enter your contact details and pick a payment method to issue your cinema tickets.</p>
             </div>
           </div>
+
+          <div class="details-layout" id="details-layout"></div>
         </div>
 
-      </div><!-- /ticket-body -->
-
-      <!-- Quick-facts strip -->
-      <div class="ticket-extras">
-        <div class="ticket-extra-item">
-          <div class="ticket-extra-label">Duration</div>
-          <div class="ticket-extra-value">169 min</div>
-        </div>
-        <div class="ticket-extra-item">
-          <div class="ticket-extra-label">Language</div>
-          <div class="ticket-extra-value">English</div>
-        </div>
-        <div class="ticket-extra-item">
-          <div class="ticket-extra-label">Format</div>
-          <div class="ticket-extra-value">Standard</div>
-        </div>
-        <div class="ticket-extra-item">
-          <div class="ticket-extra-label">Total Paid</div>
-          <div class="ticket-extra-value" id="tTotal">Rs. 1,250</div>
+        <!-- Stage C: Booking Confirmed (Actual Cinema Tickets) -->
+        <div class="flow-view" id="view-confirmed" aria-labelledby="booking-confirmed-heading" hidden>
+          <div id="booking-confirmed-content"></div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- Barcode -->
-      <div class="ticket-barcode" id="barcode" aria-hidden="true"></div>
-
-    </div><!-- /ticket -->
-  </div><!-- /ticket-wrapper -->
-
-  <!-- Action buttons -->
-  <div class="actions">
-    <button class="btn-primary" id="printBtn">
-      <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
-      Print Ticket
-    </button>
-    <button class="btn-secondary" id="downloadBtn">
-      <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      Download PDF
-    </button>
-    <a href="seat-selection.html" class="btn-secondary">
-      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-      Book Another
-    </a>
-  </div>
-
-  <!-- Important notice -->
-  <div class="alert-box" role="note">
-    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-    <p>
-      <strong>Important:</strong> Please arrive at least 15 minutes before the show.
-      Seats are held for <strong>12 minutes</strong> past showtime, after which they may be
-      released. This booking is non-refundable but can be rescheduled up to 24 hours before the show.
-    </p>
-  </div>
-
-  <!-- Next steps -->
-  <div class="next-steps">
-    <h2>What's Next?</h2>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </div>
-        <h3>Check Your Email</h3>
-        <p>A confirmation with your ticket details has been sent to your inbox.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/halide-logo.png" alt="Halide" class="footer-logo" />
+        <span>&copy; 2026 Halide Cinema. All rights reserved.</span>
       </div>
-      <div class="step-card">
-        <div class="step-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 14H6v-2h2v2zm0-4H6V8h2v2zm10 4h-8v-2h8v2zm0-4h-8V8h8v2z"/></svg>
-        </div>
-        <h3>Show at Entrance</h3>
-        <p>Present this ticket (printed or on your phone) at the cinema entrance.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="seat-selection.html">Seat Selection</a>
+        <a href="booking-summary.html">Booking Summary</a>
+        <a href="seat-confirmation.html">Seat Confirmation</a>
       </div>
-      <div class="step-card">
-        <div class="step-card-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-        </div>
-        <h3>Find Your Seat</h3>
-        <p>Your assigned seats will be clearly marked in the auditorium. Enjoy the show!</p>
+      <p class="footer-note">Movie images are AI generated by Antigravity.</p>
+    </div>
+  </footer>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-backdrop" id="my-bookings-modal" role="dialog" aria-modal="true" aria-labelledby="my-bookings-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="my-bookings-title">My Bookings</h3>
+        <button type="button" class="modal-close" id="close-my-bookings" aria-label="Close my bookings">&times;</button>
       </div>
+      <div class="modal-body" id="my-bookings-body"></div>
     </div>
   </div>
 
-</main>
-
-<script src="js/seat-confirmation.js"></script>
+  <script src="seat-selection.js"></script>
 </body>
 </html>

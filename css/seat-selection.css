@@ -6,18 +6,23 @@
 main {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 340px;
   gap: 0;
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 36px 24px;
   align-items: start;
 }
 
 /* ── Auditorium (left column) ───────────────────────── */
 .auditorium {
   padding-right: 36px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 36px 28px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--grey-200);
 }
 
 .auditorium-title {
@@ -47,18 +52,19 @@ main {
 }
 
 .screen-bar {
-  height: 8px;
+  height: 10px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--grey-300, #ccc) 8%,
-    var(--black) 20%,
-    var(--black) 80%,
-    var(--grey-300, #ccc) 92%,
+    rgba(245,197,24,0.3) 5%,
+    var(--black) 18%,
+    #1a1a2e 50%,
+    var(--black) 82%,
+    rgba(245,197,24,0.3) 95%,
     transparent 100%
   );
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  box-shadow: 0 4px 24px rgba(245,197,24,0.15), 0 2px 8px rgba(0,0,0,0.2);
 }
 
 /* subtle glow below the screen */
@@ -225,35 +231,37 @@ main {
   border-left: 1px solid var(--grey-200);
   padding-left: 32px;
   position: sticky;
-  top: 110px;    /* below header + progress bar */
+  top: 118px;    /* below header + progress bar */
 }
 
 .sidebar-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   margin-bottom: 20px;
 }
 
 /* Movie info card */
 .movie-card {
-  background: var(--grey-50);
-  border: 1px solid var(--grey-200);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  border: 1px solid rgba(245,197,24,0.2);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 18px;
   margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
 }
 
 .movie-name {
   font-size: 17px;
   font-weight: 800;
   margin-bottom: 2px;
+  color: var(--white);
 }
 
 .movie-sub {
   font-size: 12px;
-  color: var(--grey-400);
-  margin-bottom: 10px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 12px;
 }
 
 .movie-meta-row {
@@ -261,12 +269,12 @@ main {
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--grey-100);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 .movie-meta-row:last-child { border-bottom: none; }
-.movie-meta-row .label { color: var(--grey-600); font-weight: 500; }
-.movie-meta-row .value { font-weight: 600; }
+.movie-meta-row .label { color: rgba(255,255,255,0.5); font-weight: 500; }
+.movie-meta-row .value { font-weight: 600; color: var(--white); }
 
 /* Selected seats display */
 .selected-info {
@@ -312,11 +320,12 @@ main {
 .price-row .label { color: var(--grey-600); }
 .price-row.total {
   font-weight: 800;
-  font-size: 18px;
+  font-size: 20px;
   border-top: 1px solid var(--grey-200);
   padding-top: 12px;
   margin-top: 4px;
   margin-bottom: 0;
+  color: var(--black);
 }
 
 .cta-note {

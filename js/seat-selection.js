@@ -9,7 +9,7 @@
 /* ── Config ──────────────────────────────────────────── */
 const TICKET_PRICE = 600;
 const BOOKING_FEE  = 50;
-const MAX_SEATS    = 8;
+const MAX_SEATS    = 10;
 
 /**
  * Cinema layout:
