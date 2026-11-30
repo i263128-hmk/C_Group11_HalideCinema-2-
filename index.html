@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – Your Next Movie Night Starts Here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-actions">
+    <button class="icon-btn" id="menuToggleBtn" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <a class="logo-wrap" href="index.html">
+    <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+  </a>
+
+  <nav class="site-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="headerSearchBtn" aria-label="Search" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ══ NAV DRAWER (mobile) ═════════════════════════════ -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-list">
+    <a href="index.html" class="active">Home <span class="nav-drawer-tag">Current</span></a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</div>
+
+<!-- ══ HERO ═════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">Your next movie<br>night starts here.</h1>
+    <p class="hero-sub">Search for movies, pick your seats, and book in seconds.</p>
+    <form class="hero-search" id="heroSearchForm" action="#nowShowing" onsubmit="return false;">
+      <input type="text" id="movieSearchInput" placeholder="Search movies, genres, showtimes…" autocomplete="off" />
+      <button type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ NOW SHOWING ══════════════════════════════════════ -->
+<section class="now-showing" id="nowShowing">
+  <div class="container">
+    <div class="section-header">
+      <h2>Now Showing</h2>
+      <a href="#" class="btn-secondary">View All →</a>
+    </div>
+
+    <div class="movie-grid" id="movieGrid">
+
+      <!-- Movie Card 1 -->
+      <div class="movie-card-home" data-title="Interstellar">
+        <div class="movie-poster">
+          <div class="poster-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div class="poster-overlay">
+            <a href="seat-selection.html" class="btn-primary">Book Now</a>
+          </div>
+        </div>
+        <div class="movie-card-info">
+          <div class="movie-card-title">Interstellar</div>
+          <div class="movie-card-meta">Sci-Fi · PG · 169 min</div>
+        </div>
+      </div>
+
+      <!-- Movie Card 2 -->
+      <div class="movie-card-home" data-title="The Dark Knight">
+        <div class="movie-poster">
+          <div class="poster-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div class="poster-overlay">
+            <a href="seat-selection.html" class="btn-primary">Book Now</a>
+          </div>
+        </div>
+        <div class="movie-card-info">
+          <div class="movie-card-title">The Dark Knight</div>
+          <div class="movie-card-meta">Action · PG-13 · 152 min</div>
+        </div>
+      </div>
+
+      <!-- Movie Card 3 -->
+      <div class="movie-card-home" data-title="Inception">
+        <div class="movie-poster">
+          <div class="poster-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div class="poster-overlay">
+            <a href="seat-selection.html" class="btn-primary">Book Now</a>
+          </div>
+        </div>
+        <div class="movie-card-info">
+          <div class="movie-card-title">Inception</div>
+          <div class="movie-card-meta">Sci-Fi · PG-13 · 148 min</div>
+        </div>
+      </div>
+
+      <!-- Movie Card 4 -->
+      <div class="movie-card-home" data-title="Oppenheimer">
+        <div class="movie-poster">
+          <div class="poster-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          </div>
+          <div class="poster-overlay">
+            <a href="seat-selection.html" class="btn-primary">Book Now</a>
+          </div>
+        </div>
+        <div class="movie-card-info">
+          <div class="movie-card-title">Oppenheimer</div>
+          <div class="movie-card-meta">Drama · R · 180 min</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© Halide Cinema</span>
+    <nav class="footer-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

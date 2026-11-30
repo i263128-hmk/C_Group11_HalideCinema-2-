@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-actions">
+    <button class="icon-btn" id="menuToggleBtn" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <a class="logo-wrap" href="index.html">
+    <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+  </a>
+
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About Us</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="headerSearchBtn" aria-label="Search" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ══ NAV DRAWER (mobile) ═════════════════════════════ -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer-list">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About Us <span class="nav-drawer-tag">Current</span></a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</div>
+
+<!-- ══ HEADER SEARCH BAR ═══════════════════════════════ -->
+<div class="header-search-bar" id="headerSearchBar">
+  <form class="header-search-inner" id="headerSearchForm">
+    <input type="text" id="headerSearchInput" placeholder="Search movies, showtimes…" />
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<!-- ══ MAIN ═════════════════════════════════════════════ -->
+<main class="page-main">
+
+  <!-- Page Banner -->
+  <section class="about-banner">
+    <div class="container">
+      <h1>About Halide</h1>
+      <p class="about-banner-sub">Where every story finds its screen.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="about-content">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Text Column -->
+        <div class="about-text">
+          <h2>Our Story</h2>
+          <p>
+            Halide Cinema was born from a simple idea: going to the movies should be
+            effortless. We set out to build a cinema experience that respects your time
+            — from browsing showtimes to selecting the perfect seat.
+          </p>
+          <p>
+            Our platform brings together the latest releases, comfortable seating,
+            and cutting-edge projection technology, all wrapped in an interface designed
+            to get you from "What should we watch?" to "Enjoy the show!" in under a minute.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Screens</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">2,400</div>
+              <div class="stat-label">Seats</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">50K+</div>
+              <div class="stat-label">Happy Viewers</div>
+            </div>
+          </div>
+
+          <h2>What We Believe</h2>
+          <p>
+            Great cinema is more than a big screen — it's shared laughter, collective
+            gasps, and stories that stay with you long after the credits roll. That's the
+            experience we promise every guest at Halide Cinema.
+          </p>
+        </div>
+
+        <!-- Image Column (placeholder matching prototype wireframe) -->
+        <div class="about-image">
+          <div class="about-image-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>Cinema Interior</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">© Halide Cinema</span>
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

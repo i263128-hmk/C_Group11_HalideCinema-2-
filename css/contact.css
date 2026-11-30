@@ -1,0 +1,206 @@
+/* ═══════════════════════════════════════════════════════
+   HALIDE CINEMA — Contact Us Page Styles
+   Implements all 4 prototype states:
+     1. Empty  2. Filled  3. Error  4. Success
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Contact Section ────────────────────────────────── */
+.contact-section {
+  padding: 56px 0 64px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ── Left: Contact Info ─────────────────────────────── */
+.contact-info h1 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.contact-info > p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--grey-600);
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-detail-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--grey-100);
+  border: 1px solid var(--grey-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-detail-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--black);
+}
+
+.contact-detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey-400);
+  margin-bottom: 2px;
+}
+
+.contact-detail-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* ── Right: Contact Form ────────────────────────────── */
+.contact-form-wrap {
+  background: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+.contact-form input,
+.contact-form textarea {
+  border: 1.5px solid var(--grey-200);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--black);
+  box-shadow: 0 0 0 3px rgba(17,17,17,0.08);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--grey-400);
+}
+
+/* State 3: Error — red border on invalid fields */
+.contact-form input.field-error,
+.contact-form textarea.field-error {
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(192,57,43,0.08);
+}
+
+/* ── Form Banners (Error / Success) ─────────────────── */
+.form-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  animation: bannerSlide 0.3s ease;
+}
+
+@keyframes bannerSlide {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-banner svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Error banner */
+.form-banner.error {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+}
+
+.form-banner.error svg {
+  fill: #b91c1c;
+}
+
+/* Success banner */
+.form-banner.success {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #15803d;
+}
+
+.form-banner.success svg {
+  fill: #15803d;
+}
+
+/* ── Send Button ────────────────────────────────────── */
+.contact-form .btn-primary {
+  margin-top: 4px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 36px 0 44px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contact-info h1 {
+    font-size: 24px;
+  }
+
+  .contact-form-wrap {
+    padding: 24px 20px;
+  }
+}
