@@ -68,11 +68,12 @@ function clearError(input, errorEl) {
     if (badge) setText('summary-badge', badge);
 
     // Poster image (checkout.js saves as "poster")
-    const posterSrc = draft.poster || draft.posterSrc;
-    if (posterSrc) {
-      const img = document.getElementById('summary-poster');
-      if (img) { img.src = posterSrc; img.alt = draft.movieTitle || ''; }
-    }
+    const defaultPosterSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#141416"/><circle cx="280" cy="115" r="78" fill="#FFCC00"/><circle cx="245" cy="115" r="78" fill="#141416"/><line x1="36" y1="220" x2="364" y2="220" stroke="#2E2E34" stroke-width="1"/><text x="36" y="54" fill="#FFCC00" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">HALIDE PRESENTS</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="28" font-weight="800">SOLARIS NINE</text><text x="36" y="246" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SCI-FI • 70MM / IMAX</text></svg>';
+    const posterSrc = (draft.poster && !String(draft.poster).includes('assets/posters/'))
+      ? draft.poster
+      : (draft.posterSrc || `data:image/svg+xml;charset=utf-8,${encodeURIComponent(defaultPosterSvg)}`);
+    const img = document.getElementById('summary-poster');
+    if (img) { img.src = posterSrc; img.alt = draft.movieTitle || 'Solaris Nine poster'; }
 
     // Guest details
     if (draft.name)  setText('summary-guest-name',  draft.name);

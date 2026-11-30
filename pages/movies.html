@@ -45,12 +45,11 @@
         </button>
 
         <button
-          class="icon-btn"
           type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#halideMenuOffcanvas"
-          aria-controls="halideMenuOffcanvas"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
           aria-label="Toggle navigation menu"
+          aria-expanded="false"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -80,27 +79,6 @@
       </div>
     </div>
   </header>
-
-  <!-- Hamburger Offcanvas Menu -->
-  <div
-    class="offcanvas offcanvas-end halide-offcanvas"
-    tabindex="-1"
-    id="halideMenuOffcanvas"
-    aria-labelledby="halideMenuLabel"
-  >
-    <div class="offcanvas-header border-bottom">
-      <h2 class="offcanvas-title h6 fw-bold mb-0" id="halideMenuLabel">Halide Menu</h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close navigation menu"></button>
-    </div>
-    <nav class="offcanvas-body d-flex flex-column gap-2" aria-label="Main navigation">
-      <a class="halide-nav-link" href="../index.html">Home</a>
-      <a class="halide-nav-link active" href="movies.html" aria-current="page">Movies</a>
-      <a class="halide-nav-link" href="cinemas.html">Cinemas</a>
-      <a class="halide-nav-link" href="about.html">About</a>
-      <a class="halide-nav-link" href="contact.html">Contact</a>
-      <a class="halide-nav-link" href="login.html">Login</a>
-    </nav>
-  </div>
 
   <!-- Main Content -->
   <main id="main-content" tabindex="-1">

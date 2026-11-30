@@ -93,14 +93,21 @@ function show(el) { if (el) el.hidden = false; }
   if (data.bookingRef) {
     try {
       const bookings = JSON.parse(localStorage.getItem('halide_cinema_bookings_v1') || '[]');
-      const alreadySaved = bookings.some(b => b.bookingRef === data.bookingRef);
+      const alreadySaved = bookings.some(b => (b.bookingRef || b.ref) === data.bookingRef);
       if (!alreadySaved) {
         bookings.push({
+          ref:           data.bookingRef,
           bookingRef:    data.bookingRef,
+          movieId:       data.movieId     || '',
           movieTitle:    data.movieTitle  || 'Unknown Film',
+          poster:        data.poster      || '',
+          date:          data.date        || 'Today',
+          time:          data.time        || '',
+          screen:        data.screen      || '',
           movieMeta:     [data.date, data.time].filter(Boolean).join(' • ') || '',
           seats:         data.seats       || [],
-          total:         total.toFixed(2),
+          name:          data.name        || 'Guest User',
+          total:         Number(total.toFixed(2)),
           paidAt:        data.paidAt      || new Date().toISOString(),
         });
         localStorage.setItem('halide_cinema_bookings_v1', JSON.stringify(bookings));

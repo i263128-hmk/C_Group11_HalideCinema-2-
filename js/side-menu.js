@@ -2,7 +2,7 @@
   "use strict";
 
   const normalizedPath = window.location.pathname.replace(/\\/g, "/");
-  const isSubpage = /\/pages\//i.test(normalizedPath);
+  const isSubpage = /\/pages\/[^/]*$/i.test(normalizedPath);
   const prefix = isSubpage ? "../" : "";
   const currentFile = (normalizedPath.split("/").pop() || "index.html").toLowerCase();
 
@@ -12,52 +12,60 @@
       links: [
         { label: "Home", path: "index.html", file: "index.html" },
         { label: "Movies", path: "pages/movies.html", file: "movies.html" },
-        { label: "Movie Details", path: "pages/movie-details.html", file: "movie-details.html" },
+        { label: "Movie Details", path: "pages/movie-details.html?id=1", file: "movie-details.html" },
         { label: "Search Results", path: "pages/search-results.html", file: "search-results.html" },
-        { label: "About Us", path: "about.html", file: "about.html" },
-        { label: "Contact Us", path: "contact.html", file: "contact.html" }
+        { label: "About Us", path: "pages/about.html", file: "about.html" },
+        { label: "Contact Us", path: "pages/contact.html", file: "contact.html" }
       ]
     },
     {
       title: "Cinemas & Showtimes",
       links: [
-        { label: "Cinemas", path: "cinemas.html", file: "cinemas.html" },
-        { label: "Cinema Details", path: "cinema-details.html", file: "cinema-details.html" },
-        { label: "Showtimes", path: "showtimes.html", file: "showtimes.html" }
+        { label: "Cinemas", path: "pages/cinemas.html", file: "cinemas.html" },
+        { label: "Cinema Details", path: "pages/cinema-details.html", file: "cinema-details.html" },
+        { label: "Showtimes", path: "pages/showtimes.html", file: "showtimes.html" }
       ]
     },
     {
       title: "Booking & Tickets",
       links: [
-        { label: "Seat Selection", path: "seat-selection.html", file: "seat-selection.html" },
-        { label: "Booking Summary", path: "booking-summary.html", file: "booking-summary.html" },
-        { label: "Seat Confirmation", path: "seat-confirmation.html", file: "seat-confirmation.html" },
-        { label: "My Bookings", path: "my-bookings.html", file: "my-bookings.html" }
+        { label: "Seat Selection", path: "pages/seat-selection.html", file: "seat-selection.html" },
+        { label: "Booking Summary", path: "pages/booking-summary.html", file: "booking-summary.html" },
+        { label: "Seat Confirmation", path: "pages/seat-confirmation.html", file: "seat-confirmation.html" },
+        { label: "Checkout", path: "pages/checkout.html", file: "checkout.html" },
+        { label: "Payment", path: "pages/payment.html", file: "payment.html" },
+        { label: "Payment Confirmation", path: "pages/payment-result.html", file: "payment-result.html" },
+        { label: "My Bookings", path: "pages/my-bookings.html", file: "my-bookings.html" }
       ]
     },
     {
       title: "Account",
       links: [
-        { label: "Sign In", path: "login.html", file: "login.html" },
-        { label: "Register", path: "register.html", file: "register.html" }
+        { label: "Sign In", path: "pages/login.html", file: "login.html" },
+        { label: "Register", path: "pages/register.html", file: "register.html" }
       ]
     }
   ];
 
   const FOOTER_LINKS = [
     { label: "Home", path: "index.html" },
-    { label: "Cinemas", path: "cinemas.html" },
-    { label: "Cinema Details", path: "cinema-details.html" },
-    { label: "Showtimes", path: "showtimes.html" },
-    { label: "About Us", path: "about.html" },
-    { label: "Contact Us", path: "contact.html" },
-    { label: "My Bookings", path: "my-bookings.html" },
-    { label: "Sign In", path: "login.html" },
-    { label: "Register", path: "register.html" }
+    { label: "Movies", path: "pages/movies.html" },
+    { label: "Cinemas", path: "pages/cinemas.html" },
+    { label: "Cinema Details", path: "pages/cinema-details.html" },
+    { label: "Showtimes", path: "pages/showtimes.html" },
+    { label: "About Us", path: "pages/about.html" },
+    { label: "Contact Us", path: "pages/contact.html" },
+    { label: "My Bookings", path: "pages/my-bookings.html" },
+    { label: "Sign In", path: "pages/login.html" },
+    { label: "Register", path: "pages/register.html" }
   ];
 
   function isActiveLink(item) {
-    return Boolean(item.file) && item.file === currentFile;
+    if (!item.file) return false;
+    if (currentFile === "booking-confirmation.html" && item.file === "booking-summary.html") {
+      return true;
+    }
+    return item.file === currentFile;
   }
 
   function injectStyles() {
@@ -96,7 +104,7 @@
       .halide-side-backdrop {
         position: fixed;
         inset: 0;
-        z-index: 998;
+        z-index: 1040;
         background: rgba(17, 17, 17, 0.45);
         opacity: 0;
         pointer-events: none;
@@ -108,12 +116,19 @@
         pointer-events: auto;
       }
 
+      .halide-side-menu,
+      .halide-side-menu *,
+      .halide-side-menu *::before,
+      .halide-side-menu *::after {
+        box-sizing: border-box;
+      }
+
       .halide-side-menu {
         position: fixed;
         top: 0;
         right: 0;
         bottom: 0;
-        z-index: 999;
+        z-index: 1050;
         width: min(320px, 88vw);
         background: #ffffff;
         color: #111111;
@@ -145,6 +160,7 @@
         margin: 0;
         font-size: 0.98rem;
         font-weight: 700;
+        line-height: 1.3;
         color: #111111;
       }
 
@@ -222,6 +238,7 @@
       .halide-side-link:hover {
         background: #f6f6f6;
         color: #000000;
+        text-decoration: none;
       }
 
       .halide-side-link.active {
@@ -318,7 +335,7 @@
     footer.innerHTML = `
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="${prefix}assets/halide-logo.png" alt="Halide" class="footer-logo" />
+        <img src="${prefix}images/halide-logo.png" alt="Halide" class="footer-logo" />
         <span>&copy; 2026 Halide Cinema. All rights reserved.</span>
       </div>
       <div class="footer-links">
@@ -328,27 +345,11 @@
     `;
   }
 
-  function syncBootstrapOffcanvas() {
-    const offcanvasBody = document.querySelector("#halideMenuOffcanvas .offcanvas-body");
-    if (!offcanvasBody) return false;
-
-    offcanvasBody.innerHTML = SIDE_MENU_GROUPS.map((group) => {
-      const linksHtml = group.links
-        .map((item) => {
-          const active = isActiveLink(item);
-          const cls = active ? "halide-nav-link active" : "halide-nav-link";
-          const aria = active ? ' aria-current="page"' : "";
-          return `<a class="${cls}" href="${prefix}${item.path}"${aria}>${item.label}</a>`;
-        })
-        .join("");
-      return `<div class="halide-offcanvas-group-title">${group.title}</div>${linksHtml}`;
-    }).join("");
-
-    return true;
-  }
-
   function mountSideDrawer() {
     if (document.getElementById("halide-side-menu")) return;
+
+    const legacyOffcanvas = document.getElementById("halideMenuOffcanvas");
+    if (legacyOffcanvas) legacyOffcanvas.remove();
 
     const backdrop = document.createElement("div");
     backdrop.id = "halide-side-backdrop";
@@ -396,10 +397,16 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(aside);
 
-    const existingBtn = document.getElementById("mobile-menu-btn");
+    const existingBtn =
+      document.getElementById("mobile-menu-btn") ||
+      document.querySelector('[data-bs-target="#halideMenuOffcanvas"]');
     let menuBtn = existingBtn;
     if (existingBtn && existingBtn.parentNode) {
       const cleanBtn = existingBtn.cloneNode(true);
+      cleanBtn.id = "mobile-menu-btn";
+      cleanBtn.classList.add("mobile-menu-btn");
+      cleanBtn.removeAttribute("data-bs-toggle");
+      cleanBtn.removeAttribute("data-bs-target");
       cleanBtn.setAttribute("aria-label", "Open all pages menu");
       cleanBtn.setAttribute("title", "Menu");
       cleanBtn.setAttribute("aria-controls", "halide-side-menu");
@@ -443,10 +450,7 @@
   function init() {
     injectStyles();
     syncFooter();
-    const usedOffcanvas = syncBootstrapOffcanvas();
-    if (!usedOffcanvas) {
-      mountSideDrawer();
-    }
+    mountSideDrawer();
   }
 
   if (document.readyState === "loading") {

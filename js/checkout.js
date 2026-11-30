@@ -238,11 +238,7 @@
     const posterEl = document.getElementById("summary-poster");
     if (posterEl) {
       posterEl.alt = `${movie.title} poster`;
-      posterEl.onerror = () => {
-        posterEl.onerror = null;
-        posterEl.src = svgToDataUri(movie.fallbackSvg);
-      };
-      posterEl.src = movie.poster;
+      posterEl.src = svgToDataUri(movie.fallbackSvg);
     }
 
     const badgeEl = document.getElementById("summary-badge");
@@ -656,7 +652,7 @@
         movieTitle: totals.movie.title,
         rating: totals.movie.rating,
         format: totals.movie.format,
-        poster: totals.movie.poster,
+        poster: svgToDataUri(totals.movie.fallbackSvg),
         date: state.date,
         time: slot.time,
         screen: slot.screen,

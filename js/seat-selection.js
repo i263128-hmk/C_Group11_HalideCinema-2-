@@ -526,7 +526,7 @@
       </p>
       <div class="status-actions">
         <button type="button" class="btn-primary" id="choose-another-time-btn">Choose Another Time</button>
-        <a href="index.html" class="btn-secondary">Move to Home</a>
+        <a href="../index.html" class="btn-secondary">Move to Home</a>
       </div>
     `;
 
@@ -666,7 +666,7 @@
       time: slot.time,
       seats: sortedSeats.join(",")
     });
-    const checkoutUrl = `pages/checkout.html?${checkoutParams.toString()}`;
+    const checkoutUrl = `checkout.html?${checkoutParams.toString()}`;
 
     panel.innerHTML = `
       <div class="status-icon status-success" aria-hidden="true">
@@ -947,7 +947,7 @@
             <div class="ticket-main">
               <div class="ticket-top-band">
                 <span class="ticket-brand-group">
-                  <img src="assets/halide-logo.png" alt="Halide" class="ticket-brand-logo" />
+                  <img src="../images/halide-logo.png" alt="Halide" class="ticket-brand-logo" />
                   <span>Cinema E-Ticket</span>
                 </span>
                 <span class="ticket-admit-tag">ADMIT ONE &bull; ${escapeHtml(c.format || "STANDARD")}</span>

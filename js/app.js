@@ -1,6 +1,34 @@
 (() => {
   "use strict";
 
+  function svgToDataUri(svgString) {
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgString)}`;
+  }
+
+  const POSTERS = {
+    "solaris-nine": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#141416"/><circle cx="280" cy="115" r="78" fill="#FFCC00"/><circle cx="245" cy="115" r="78" fill="#141416"/><line x1="36" y1="220" x2="364" y2="220" stroke="#2E2E34" stroke-width="1"/><text x="36" y="54" fill="#FFCC00" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">HALIDE PRESENTS</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="28" font-weight="800">SOLARIS NINE</text><text x="36" y="246" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SCI-FI • 70MM / IMAX</text></svg>'
+    ),
+    "glass-archive": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#F4F4F5"/><rect x="220" y="34" width="144" height="144" fill="#111111"/><rect x="248" y="62" width="88" height="88" fill="#FFCC00"/><rect x="276" y="90" width="32" height="32" fill="#FFFFFF"/><line x1="36" y1="220" x2="364" y2="220" stroke="#D4D4D8" stroke-width="1"/><text x="36" y="54" fill="#52525B" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">FEATURE FILM</text><text x="36" y="198" fill="#111111" font-family="Arial,sans-serif" font-size="26" font-weight="800">THE GLASS ARCHIVE</text><text x="36" y="246" fill="#52525B" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">THRILLER • 2D LASER</text></svg>'
+    ),
+    "paper-horizon": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#18181B"/><path d="M210 175 L285 45 L360 175 Z" fill="#FFCC00"/><path d="M248 175 L285 108 L322 175 Z" fill="#18181B"/><line x1="36" y1="220" x2="364" y2="220" stroke="#27272A" stroke-width="1"/><text x="36" y="54" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">OFFICIAL SELECTION</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26" font-weight="800">PAPER HORIZON</text><text x="36" y="246" fill="#FFCC00" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">DRAMA • DOLBY ATMOS</text></svg>'
+    ),
+    "midnight-express": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#FFCC00"/><rect x="236" y="36" width="22" height="130" fill="#111111"/><rect x="272" y="36" width="22" height="130" fill="#111111"/><rect x="308" y="36" width="22" height="130" fill="#111111"/><line x1="36" y1="220" x2="364" y2="220" stroke="#111111" stroke-opacity="0.2" stroke-width="1"/><text x="36" y="54" fill="#111111" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">NOW IN CINEMAS</text><text x="36" y="198" fill="#111111" font-family="Arial,sans-serif" font-size="26" font-weight="800">MIDNIGHT EXPRESS</text><text x="36" y="246" fill="#111111" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">ACTION • IMAX</text></svg>'
+    ),
+    "kite-over-kyoto": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#202024"/><circle cx="290" cy="100" r="56" fill="none" stroke="#FFCC00" stroke-width="10"/><circle cx="290" cy="100" r="24" fill="#FFFFFF"/><line x1="36" y1="220" x2="364" y2="220" stroke="#3F3F46" stroke-width="1"/><text x="36" y="54" fill="#FFCC00" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">FAMILY MATINEE</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26" font-weight="800">KITE OVER KYOTO</text><text x="36" y="246" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ANIMATION • 2D LASER</text></svg>'
+    ),
+    "silent-signal": svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#111111"/><rect x="224" y="46" width="130" height="10" fill="#FFCC00"/><rect x="224" y="72" width="96" height="10" fill="#FFFFFF"/><rect x="224" y="98" width="130" height="10" fill="#FFCC00"/><rect x="224" y="124" width="68" height="10" fill="#FFFFFF"/><line x1="36" y1="220" x2="364" y2="220" stroke="#27272A" stroke-width="1"/><text x="36" y="54" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">LIMITED RUN</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="26" font-weight="800">SILENT SIGNAL</text><text x="36" y="246" fill="#FFCC00" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">MYSTERY • DOLBY ATMOS</text></svg>'
+    ),
+    inception: svgToDataUri(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><rect width="400" height="280" fill="#141416"/><rect x="242" y="42" width="106" height="106" fill="none" stroke="#FFCC00" stroke-width="3" transform="rotate(15 295 95)"/><rect x="262" y="62" width="66" height="66" fill="#FFCC00" opacity="0.18" transform="rotate(15 295 95)"/><circle cx="295" cy="95" r="16" fill="#FFCC00"/><line x1="36" y1="220" x2="364" y2="220" stroke="#2E2E34" stroke-width="1"/><text x="36" y="54" fill="#FFCC00" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="3">HALIDE PRESENTS</text><text x="36" y="198" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="28" font-weight="800">INCEPTION</text><text x="36" y="246" fill="#A1A1AA" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SCI-FI • THRILLER • IMAX</text></svg>'
+    )
+  };
+
   const MOVIES = [
     {
       id: "solaris-nine",
@@ -10,7 +38,7 @@
       rating: "PG-13",
       format: "IMAX",
       price: 15.0,
-      poster: "assets/posters/solaris-nine.svg",
+      poster: POSTERS["solaris-nine"],
       description: "An orbital research crew decodes an unexpected signal from deep space.",
       showtimes: [
         { time: "2:00 PM", screen: "Screen 1 (IMAX)" },
@@ -27,7 +55,7 @@
       rating: "PG-13",
       format: "2D Laser",
       price: 12.5,
-      poster: "assets/posters/glass-archive.svg",
+      poster: POSTERS["glass-archive"],
       description: "A museum restorer uncovers a hidden ledger inside a century-old vault.",
       showtimes: [
         { time: "1:15 PM", screen: "Screen 2 (2D)" },
@@ -44,7 +72,7 @@
       rating: "PG",
       format: "Dolby Atmos",
       price: 13.0,
-      poster: "assets/posters/paper-horizon.svg",
+      poster: POSTERS["paper-horizon"],
       description: "Two estranged siblings reunite along a coastal railway to reopen a family press.",
       showtimes: [
         { time: "12:45 PM", screen: "Screen 3 (Atmos)" },
@@ -61,7 +89,7 @@
       rating: "PG-13",
       format: "IMAX",
       price: 15.0,
-      poster: "assets/posters/midnight-express.svg",
+      poster: POSTERS["midnight-express"],
       description: "A night-shift courier races across the city before the final ferry departs.",
       showtimes: [
         { time: "3:00 PM", screen: "Screen 1 (IMAX)" },
@@ -78,7 +106,7 @@
       rating: "G",
       format: "2D Laser",
       price: 11.0,
-      poster: "assets/posters/kite-over-kyoto.svg",
+      poster: POSTERS["kite-over-kyoto"],
       description: "A young papermaker builds a wind-powered glider for the autumn festival.",
       showtimes: [
         { time: "11:30 AM", screen: "Screen 2 (2D)" },
@@ -95,7 +123,7 @@
       rating: "R",
       format: "Dolby Atmos",
       price: 13.5,
-      poster: "assets/posters/silent-signal.svg",
+      poster: POSTERS["silent-signal"],
       description: "An audio archivist isolates a faint broadcast that shouldn't exist on tape.",
       showtimes: [
         { time: "4:30 PM", screen: "Screen 4 (Atmos)" },
@@ -117,7 +145,7 @@
       ref: "HLD-4092",
       movieId: "inception",
       movieTitle: "Inception",
-      poster: "assets/posters/inception.svg",
+      poster: POSTERS.inception,
       date: "Today",
       time: "7:00 PM",
       screen: "Screen 1 (IMAX)",
@@ -403,7 +431,8 @@
           date: state.selectedDate,
           time: selectedTime
         });
-        window.location.href = `seat-selection.html?${params.toString()}`;
+        const inPagesDir = /\/pages\/[^/]*$/i.test(window.location.pathname.replace(/\\/g, "/"));
+        window.location.href = `${inPagesDir ? "" : "pages/"}seat-selection.html?${params.toString()}`;
       }
     });
 
@@ -1017,9 +1046,13 @@
 
   // My Bookings Page
   function getBookingPoster(booking) {
-    if (booking.poster) return booking.poster;
+    if (booking.poster && !String(booking.poster).includes("assets/posters/")) {
+      return booking.poster;
+    }
     const movie = MOVIES.find((m) => m.id === booking.movieId);
-    return movie ? movie.poster : "assets/posters/inception.svg";
+    if (movie) return movie.poster;
+    if (booking.movieId && POSTERS[booking.movieId]) return POSTERS[booking.movieId];
+    return POSTERS.inception;
   }
 
   function initMyBookingsPage() {
