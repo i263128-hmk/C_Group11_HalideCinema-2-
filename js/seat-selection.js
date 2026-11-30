@@ -660,6 +660,14 @@
       minute: "2-digit"
     });
 
+    const checkoutParams = new URLSearchParams({
+      movie: movie.id,
+      date: state.date,
+      time: slot.time,
+      seats: sortedSeats.join(",")
+    });
+    const checkoutUrl = `pages/checkout.html?${checkoutParams.toString()}`;
+
     panel.innerHTML = `
       <div class="status-icon status-success" aria-hidden="true">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
@@ -687,8 +695,8 @@
       </div>
 
       <div class="status-actions">
-        <a href="booking-confirmation.html" class="btn-secondary">&larr; Back to Summary</a>
-        <button type="button" class="btn-primary" id="proceed-checkout-btn">Checkout &rarr;</button>
+        <a href="booking-summary.html" class="btn-secondary">&larr; Back to Summary</a>
+        <a href="${escapeHtml(checkoutUrl)}" class="btn-primary" id="proceed-checkout-btn">Checkout &rarr;</a>
       </div>
     `;
 
@@ -712,7 +720,21 @@
     holdTimerInterval = setInterval(updateHoldTimer, 1000);
 
     document.getElementById("proceed-checkout-btn").addEventListener("click", () => {
-      showConfirmationStage("details");
+      try {
+        localStorage.setItem(
+          "halide_checkout_draft_v1",
+          JSON.stringify({
+            movieId: movie.id,
+            date: state.date,
+            time: slot.time,
+            seats: sortedSeats,
+            name: state.guestName || "",
+            email: state.guestEmail || ""
+          })
+        );
+      } catch {
+        // Ignore storage errors
+      }
     });
   }
 
@@ -1217,7 +1239,7 @@
         if (state.selectedSeats.length > 0) {
           allowUnload = true;
           saveDraft();
-          window.location.href = "booking-confirmation.html";
+          window.location.href = "booking-summary.html";
         }
       });
     }
