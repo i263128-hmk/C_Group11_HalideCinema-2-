@@ -12,29 +12,25 @@
 
 /* ── Design Tokens ──────────────────────────────────── */
 :root {
-  --yellow:    #f5c518;
-  --yellow-dark: #d4a800;
-  --black:     #0a0a0a;
-  --black-soft:#1a1a2e;
+  --yellow:    #ffcc00;
+  --black:     #111111;
   --white:     #ffffff;
-  --grey-50:   #f8f8fa;
-  --grey-100:  #f0f0f4;
-  --grey-200:  #e0e0e8;
-  --grey-400:  #9e9ea8;
-  --grey-600:  #5a5a6e;
-  --accent:    #f5c518;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-md: 0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
-  --shadow-lg: 0 16px 48px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.08);
+  --grey-50:   #f9f9f9;
+  --grey-100:  #f0f0f0;
+  --grey-200:  #e0e0e0;
+  --grey-400:  #9e9e9e;
+  --grey-600:  #616161;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
 }
 
 /* ── Typography ─────────────────────────────────────── */
 body {
   font-family: 'Inter', sans-serif;
-  background: #f4f4f8;
+  background: var(--white);
   color: var(--black);
   min-height: 100vh;
   display: flex;
@@ -45,9 +41,9 @@ body {
 
 /* ── Header ─────────────────────────────────────────── */
 header {
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 60%, #16213e 100%);
+  background: var(--black);
   padding: 0 32px;
-  height: 72px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,14 +51,11 @@ header {
   top: 0;
   z-index: 100;
   flex-shrink: 0;
-  border-bottom: 1px solid rgba(245, 197, 24, 0.15);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
 }
 
 .logo-wrap img {
-  height: 48px;
+  height: 28px;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(245,197,24,0.3));
 }
 
 .movie-info-header {
@@ -76,29 +69,16 @@ header {
 }
 .movie-info-header .meta {
   font-size: 12px;
-  color: rgba(255,255,255,0.55);
+  color: var(--grey-400);
   margin-top: 2px;
-}
-
-/* Back button — always visible on dark header */
-header .btn-secondary {
-  color: var(--white);
-  border-color: rgba(255,255,255,0.28);
-  background: rgba(255,255,255,0.06);
-}
-header .btn-secondary:hover {
-  border-color: var(--yellow);
-  background: rgba(245,197,24,0.12);
-  color: var(--yellow);
 }
 
 /* ── Progress Bar ───────────────────────────────────── */
 .progress-bar {
-  background: var(--white);
+  background: var(--grey-100);
   padding: 0 32px;
   border-bottom: 1px solid var(--grey-200);
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 .progress-steps {
@@ -170,26 +150,21 @@ header .btn-secondary:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #f5c518 0%, #d4a800 100%);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
   border: none;
   border-radius: var(--radius-sm);
-  padding: 14px 28px;
+  padding: 14px 24px;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   font-family: 'Inter', sans-serif;
   cursor: pointer;
   letter-spacing: 0.03em;
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
-  box-shadow: 0 4px 16px rgba(245,197,24,0.35);
+  transition: background 0.2s, transform 0.1s;
 }
-.btn-primary:hover  {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(245,197,24,0.45);
-}
-.btn-primary:active { transform: scale(0.97); box-shadow: none; }
+.btn-primary:hover  { background: #1e1e1e; }
+.btn-primary:active { transform: scale(0.98); }
 .btn-primary.block  { display: flex; width: 100%; }
 
 .btn-primary.disabled,
@@ -198,11 +173,9 @@ header .btn-secondary:hover {
   color: var(--grey-400);
   cursor: not-allowed;
   pointer-events: none;
-  box-shadow: none;
-  filter: none;
 }
 
-.btn-primary svg { width: 18px; height: 18px; fill: var(--black); flex-shrink: 0; }
+.btn-primary svg { width: 18px; height: 18px; fill: var(--white); flex-shrink: 0; }
 
 .btn-secondary {
   display: inline-flex;
@@ -211,17 +184,17 @@ header .btn-secondary:hover {
   background: none;
   border: 1.5px solid var(--grey-200);
   border-radius: var(--radius-sm);
-  padding: 9px 18px;
+  padding: 9px 16px;
   font-size: 13px;
   font-weight: 600;
   font-family: 'Inter', sans-serif;
   cursor: pointer;
   color: var(--black);
   text-decoration: none;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 .btn-secondary:hover { border-color: var(--black); background: var(--grey-50); }
-.btn-secondary svg  { width: 16px; height: 16px; fill: currentColor; }
+.btn-secondary svg  { width: 16px; height: 16px; fill: var(--black); }
 
 /* ── Seat tag / pill (shared) ───────────────────────── */
 .seat-tag {

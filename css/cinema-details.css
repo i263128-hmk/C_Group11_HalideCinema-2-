@@ -1,0 +1,269 @@
+/* ═══════════════════════════════════════════════════════
+   HALIDE CINEMA — Cinema Details page styles
+   ═══════════════════════════════════════════════════════ */
+
+body {
+  background: var(--white);
+}
+
+/* ── Sub-header Bar ─────────────────────────────────── */
+.details-subbar {
+  background: var(--grey-100);
+  border-bottom: 1px solid var(--grey-200);
+  padding: 12px 24px;
+}
+
+.details-subbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cinema-switcher {
+  min-width: 220px;
+}
+
+.cinema-switcher .halide-select {
+  padding: 9px 36px 9px 12px;
+  font-size: 13px;
+}
+
+/* ── Main Container ─────────────────────────────────── */
+.details-main {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+/* ── Top Banner ─────────────────────────────────────── */
+.cinema-banner {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--black);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.cinema-banner .cinema-visual-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Two-Column Grid ────────────────────────────────── */
+.details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 0;
+  align-items: start;
+}
+
+.details-content {
+  min-width: 0;
+  padding-right: 40px;
+}
+
+.cinema-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.cinema-badge-row .seat-tag {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cinema-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  line-height: 1.15;
+}
+
+.cinema-location {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--grey-600);
+  margin-top: 4px;
+}
+
+.cinema-tagline {
+  font-size: 14px;
+  color: var(--grey-600);
+  line-height: 1.6;
+  margin-top: 12px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--grey-200);
+}
+
+/* ── Amenities List ─────────────────────────────────── */
+.amenities-section {
+  padding-top: 24px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--grey-600);
+  margin-bottom: 16px;
+}
+
+.amenities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: border-color 0.15s;
+}
+
+.amenity-item:hover {
+  border-color: var(--black);
+}
+
+.amenity-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--black);
+  color: var(--yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.amenity-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: var(--yellow);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.amenity-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.amenity-desc {
+  font-size: 13px;
+  color: var(--grey-600);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+/* ── Sidebar ────────────────────────────────────────── */
+.details-sidebar {
+  border-left: 1px solid var(--grey-200);
+  padding-left: 32px;
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.venue-card {
+  background: var(--grey-50);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.venue-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+.venue-meta-row:last-child {
+  border-bottom: none;
+}
+
+.venue-meta-row .label {
+  color: var(--grey-600);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.venue-meta-row .value {
+  font-weight: 600;
+  text-align: right;
+  color: var(--black);
+}
+
+.cta-subnote {
+  font-size: 12px;
+  color: var(--grey-400);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 880px) {
+  .details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .details-content {
+    padding-right: 0;
+  }
+  .details-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--grey-200);
+    padding-left: 0;
+    padding-top: 24px;
+    margin-top: 28px;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .details-subbar {
+    padding: 10px 16px;
+  }
+  .details-main {
+    padding: 20px 16px 40px;
+  }
+  .cinema-banner {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 22px;
+  }
+  .cinema-title {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halide Cinema – Our Cinemas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/cinema-pages.css" />
+  <link rel="stylesheet" href="css/cinemas.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <a class="logo-wrap" href="cinemas.html">
+      <img src="halide_cinema_logo4.png" alt="Halide Cinema" />
+    </a>
+
+    <nav class="header-nav" aria-label="Primary navigation">
+      <a href="cinemas.html" class="active">Cinemas</a>
+      <a href="cinema-details.html">Cinema Details</a>
+      <a href="showtimes.html">Showtimes</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn search-toggle-btn" id="searchToggleBtn"
+              aria-label="Search cinemas and movies" aria-expanded="false" aria-controls="searchDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.65" y1="16.65" x2="21" y2="21" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn menu-toggle-btn" id="menuToggleBtn"
+              aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuDrawer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Expandable Search Drawer ──────────────────────── -->
+<div class="search-drawer" id="searchDrawer" role="search">
+  <div class="search-drawer-inner">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.65" y1="16.65" x2="21" y2="21" />
+      </svg>
+      <input type="search" id="globalSearchInput" placeholder="Search cinemas, cities, or movies..." autocomplete="off" />
+      <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="search-results" id="globalSearchResults"></div>
+  </div>
+</div>
+
+<!-- ── Expandable Menu Drawer ────────────────────────── -->
+<nav class="menu-drawer" id="menuDrawer" aria-label="Mobile menu">
+  <div class="menu-drawer-links">
+    <a href="cinemas.html" class="active"><span>Cinemas</span><span>→</span></a>
+    <a href="cinema-details.html"><span>Cinema Details</span><span>→</span></a>
+    <a href="showtimes.html"><span>Showtimes</span><span>→</span></a>
+  </div>
+</nav>
+
+<!-- ══ PAGE HERO / FILTER BAR ══════════════════════════ -->
+<section class="cinemas-hero">
+  <div class="cinemas-hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">Locations</span>
+      <h1>Our Cinemas</h1>
+      <p>Choose your preferred city to explore auditoriums, amenities, and daily showtimes.</p>
+    </div>
+
+    <div class="city-filter-box">
+      <label for="cityFilter" class="filter-label">Select City</label>
+      <div class="select-wrap">
+        <select id="cityFilter" class="halide-select" aria-label="Select City">
+          <option value="all">Select City (All Cities)</option>
+        </select>
+        <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAIN ════════════════════════════════════════════ -->
+<main class="cinemas-main">
+  <div class="results-bar">
+    <span class="results-count" id="resultsCount">Showing 6 cinemas</span>
+    <div class="city-pills" id="cityPills" role="group" aria-label="Quick city filter"></div>
+  </div>
+
+  <div class="cinemas-grid" id="cinemasGrid"></div>
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">&copy; <strong>Halide Cinema</strong>. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="cinemas.html">Our Cinemas</a>
+      <a href="cinema-details.html">Cinema Details</a>
+      <a href="showtimes.html">Find Your Show</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cinema-data.js"></script>
+<script src="js/cinemas.js"></script>
+</body>
+</html>
